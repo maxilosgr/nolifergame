@@ -38,10 +38,24 @@
       content: ""; width: .55rem; height: .55rem; border-radius: 50%;
       background: #ffaf52; box-shadow: 0 0 14px #ff8a30aa;
     }
-    main { margin: auto 0; padding: 4rem 0 }
+    main { margin: auto 0; padding: clamp(2rem, 5vh, 4rem) 0 }
     h1 { font-size: clamp(2.5rem, 5.2vw, 6.5rem); line-height: 1.02; letter-spacing: -.055em; margin: 0 0 1.6rem; font-weight: 800 }
     p { max-width: 46ch; margin: 0; color: #dedee0; font-size: clamp(1rem, 1.32vw, 1.25rem); text-wrap: pretty }
     p + p { margin-top: 1rem; color: #b7bbc1 }
+    .downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.8rem }
+    .downloads a {
+      display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+      min-height: 44px; color: #e4e6eb; font-size: .9rem; font-weight: 600;
+      text-decoration: none;
+    }
+    .downloads a:hover { color: #fff; text-decoration: underline; text-underline-offset: .25em }
+    .downloads a:focus-visible { outline: 3px solid #fff; outline-offset: 5px }
+    .downloads .download {
+      min-height: 54px; padding: .8rem 1.45rem; border-radius: 6px;
+      color: #140e07; background: #ffaf52; font-size: 1rem; font-weight: 700;
+    }
+    .downloads .download:hover { background: #ffc57f; color: #140e07; text-decoration: none }
+    .build-note { font-size: .83rem; color: #c1c4cb; margin-top: .8rem; max-width: 56ch }
     footer { border-top: 1px solid #ffffff38; padding-top: 1.3rem; color: #c1c4cb; font-size: .7rem }
     @media (max-aspect-ratio: 1/1) {
       body {
@@ -55,6 +69,18 @@
       .status, footer { font-size: .62rem; letter-spacing: .07em }
       footer { flex-wrap: wrap; gap: .45rem; letter-spacing: 0 }
     }
+    @media (max-width: 490px) {
+      main { padding: 29svh 0 1.5rem }
+      .downloads { margin-top: 1.4rem; gap: .25rem; justify-content: center }
+      .downloads .download { width: 100% }
+      .build-note { margin: .25rem auto 0; text-align: center }
+    }
+    @media (max-width: 490px) and (max-height: 700px) {
+      body { padding-block: 16px }
+      header img { width: 85px }
+      main { padding-top: 25svh }
+      p { line-height: 1.45 }
+    }
   </style>
 </head>
 <body>
@@ -65,7 +91,22 @@
   <main>
     <h1>Community-driven<br>survival.</h1>
     <p>Wash up on an island with nothing. Scavenge abandoned sites, build a home with your crew and decide who gets through the door.</p>
-    <p>We’re building Nolifer with player feedback. At launch, you’ll be able to play for free on official servers or host your own community with its own rules.</p>
+    <p>We’re building Nolifer with player feedback. Try the early Windows build for free and get updates through the launcher.</p>
+    <div class="downloads">
+      <a class="download" href="https://github.com/maxilosgr/nolifergame/releases/latest/download/NoliferLauncher.exe">
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+        </svg>
+        Download for Windows
+      </a>
+      <a href="https://github.com/maxilosgr/nolifergame/releases/latest">
+        GitHub Releases
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 13 13 3M4 3h9v9"/>
+        </svg>
+      </a>
+    </div>
+    <p class="build-note">The launcher is self-signed, so Windows may show a warning.</p>
   </main>
   <footer>
     <span>© 2026 Nolifer</span>
