@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nolifer — Community-driven multiplayer survival</title>
+  <meta name="description" content="Nolifer is a free-to-play multiplayer survival game under construction. Explore a shifting island, build a base and host your own server.">
+  <meta name="theme-color" content="#070a10">
+  <link rel="canonical" href="https://nolifergame.com/">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preload" href="island.png" as="image">
+  <style>
+    * { box-sizing: border-box }
+    html { color-scheme: dark; background: #070a10 }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: clamp(24px, 5vh, 68px) 7vw;
+      display: flex;
+      flex-direction: column;
+      color: #faf8f3;
+      font: 400 1rem/1.6 "Segoe UI", system-ui, sans-serif;
+      background:
+        linear-gradient(90deg, #03060be6, #05091099 38%, transparent 72%),
+        linear-gradient(0deg, #03060cf2, transparent 26%),
+        url(island.png) center / cover no-repeat;
+    }
+    header, footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem }
+    header img { width: clamp(106px, 10vw, 155px); height: auto }
+    .status, footer {
+      font: 600 .75rem/1.4 "Courier New", monospace;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .status { display: flex; align-items: center; gap: .75rem }
+    .status::before {
+      content: ""; width: .55rem; height: .55rem; border-radius: 50%;
+      background: #ffaf52; box-shadow: 0 0 14px #ff8a30aa;
+    }
+    main { margin: auto 0; padding: 4rem 0 }
+    h1 { font-size: clamp(2.5rem, 5.2vw, 6.5rem); line-height: 1.02; letter-spacing: -.055em; margin: 0 0 1.6rem; font-weight: 800 }
+    p { max-width: 46ch; margin: 0; color: #dedee0; font-size: clamp(1rem, 1.32vw, 1.25rem); text-wrap: pretty }
+    p + p { margin-top: 1rem; color: #b7bbc1 }
+    footer { border-top: 1px solid #ffffff38; padding-top: 1.3rem; color: #c1c4cb; font-size: .7rem }
+    @media (max-aspect-ratio: 1/1) {
+      body {
+        padding: 24px 6vw;
+        background:
+          linear-gradient(0deg, #05080e 32%, #05080eaa 51%, transparent 70%),
+          url(island.png) 78% top / auto 64vh no-repeat, #05080e;
+      }
+      main { margin: auto 0 0; padding: 32vh 0 2.3rem }
+      h1 { font-size: 8.3vw; margin-bottom: 1.1rem }
+      .status, footer { font-size: .62rem; letter-spacing: .07em }
+      footer { flex-wrap: wrap; gap: .45rem; letter-spacing: 0 }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="nolifer.png" width="1370" height="866" alt="Nolifer">
+    <span class="status">Under construction</span>
+  </header>
+  <main>
+    <h1>Community-driven<br>survival.</h1>
+    <p>Wash up on an island with nothing. Scavenge abandoned sites, build a home with your crew and decide who gets through the door.</p>
+    <p>We’re building Nolifer with player feedback. At launch, you’ll be able to play for free on official servers or host your own community with its own rules.</p>
+  </main>
+  <footer>
+    <span>© 2026 Nolifer</span>
+    <span>Multiplayer survival / Windows PC</span>
+  </footer>
+</body>
+</html>
